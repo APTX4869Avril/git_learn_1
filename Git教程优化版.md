@@ -41,7 +41,7 @@ Git 有三个主要区域：
   - GitHub
   - Gitee（码云）
 
-## Git 基本操作
+## Git 基本操作（在Git Bash中的命令行操作）
 
 ### 1. 设置用户签名
 
@@ -221,13 +221,13 @@ A 和 B 使用不同分支开发，开发过程中提交和推送没有冲突，
 
 尽量避免 A 和 B 同时操作一个文件，把功能细分，成员分工明确，可减少合并代码时冲突。
 
-## Git 图形化工具和插件
+## Git 图形化工具和插件（图形化界面GUI，IDE插件/扩展）
 
-### SourceTree
+### SourceTree（GUI图形化插件）
 
 ![SourceTree 界面](image-10.png)
 
-### GitLens
+### GitLens（VScode中的扩展）
 
 ![GitLens 界面](image-12.png)
 
