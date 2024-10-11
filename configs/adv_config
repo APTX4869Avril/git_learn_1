@@ -1,0 +1,21 @@
+    # training related
+    parser.add_argument('--batch_size', type=int, default=64)
+    parser.add_argument('--n_epoch', type=int, default=500)
+    parser.add_argument('--early_stop', type=int, default=0, help="Early stopping")
+    parser.add_argument('--epoch_based_training', type=str2bool, default=False,
+                        help="Epoch-based training / Iteration-based training")
+    parser.add_argument("--n_iter_per_epoch", type=int, default=20, help="Used in Iteration-based training")
+
+    # optimizer related
+    parser.add_argument('--lr', type=float, default=0.01)
+    parser.add_argument('--momentum', type=float, default=0.9)
+    parser.add_argument('--weight_decay', type=float, default=0.001)  # 5e-4
+
+    # learning rate scheduler related
+    parser.add_argument('--lr_gamma', type=float, default=0.001)
+    parser.add_argument('--lr_decay', type=float, default=0.75)
+    parser.add_argument('--lr_scheduler', type=str2bool, default=True)
+
+    # transfer related
+    parser.add_argument('--transfer_loss_weight', type=float, default=1.0)
+    parser.add_argument('--transfer_loss', type=str, default='adv')

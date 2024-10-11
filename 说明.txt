@@ -1,0 +1,11 @@
+运行main.py进行故障诊断
+get_data.py用于读取数据
+models.py用于定义网络
+Confusion.py用于绘制混淆矩阵
+gpt_tsne.pyt用于tsne可视化
+
+data文件夹存放源域和目标域数据
+images文件夹存放训练过程中的tsne可视化结果
+loss_funcs文件夹内写了迁移学习各种常用损失函数/迁移方法
+
+train_log.csv存放训练过程中的准确率、损失等指标，方便绘图使用。
