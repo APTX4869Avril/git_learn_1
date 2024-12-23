@@ -30,13 +30,13 @@ class TransferNet(nn.Module):
         self.num_class = num_class
         out_channel = self.num_class
 
-        '''self.transfer_loss = transfer_loss'''
-        '''transfer_loss_args = {
+        self.transfer_loss = transfer_loss
+        transfer_loss_args = {
             "loss_type": self.transfer_loss,
             "max_iter": max_iter,
             "num_class": num_class
-        }'''
-        '''self.adapt_loss = TransferLoss(**transfer_loss_args)'''
+        }
+        self.adapt_loss = TransferLoss(**transfer_loss_args)
         self.criterion = torch.nn.CrossEntropyLoss()
 
         self.layer1 = nn.Sequential(
@@ -89,7 +89,7 @@ class TransferNet(nn.Module):
         source_clf = self.classifier_layer(source)
         clf_loss = self.criterion(source_clf, source_label)#预测类别到标签之间的分类损失
         # transfer
-        '''kwargs = {}
+        kwargs = {}
         if self.transfer_loss == "lmmd":
             kwargs['source_label'] = source_label
             target_clf = self.classifier_layer(target)
@@ -101,10 +101,10 @@ class TransferNet(nn.Module):
             kwargs['target_logits'] = torch.nn.functional.softmax(target_clf, dim=1)
         elif self.transfer_loss == 'bnm':
             tar_clf = self.classifier_layer(target)
-            target = nn.Softmax(dim=1)(tar_clf)'''
+            target = nn.Softmax(dim=1)(tar_clf)
 
-        '''transfer_loss = self.adapt_loss(source, target, **kwargs)'''
-        return clf_loss #, transfer_loss 
+        transfer_loss = self.adapt_loss(source, target, **kwargs)
+        return clf_loss , transfer_loss 
 
     def get_parameters(self, initial_lr=1.0):
         params = [
@@ -116,7 +116,7 @@ class TransferNet(nn.Module):
             {'params': self.classifier_layer.parameters(), 'lr': 1.0 * initial_lr},
         ]
         # Loss-dependent
-        '''if self.transfer_loss == "adv":
+        if self.transfer_loss == "adv":
             params.append(
                 {'params': self.adapt_loss.loss_func.domain_classifier.parameters(), 'lr': 1.0 * initial_lr} # type: ignore
             )
@@ -126,7 +126,7 @@ class TransferNet(nn.Module):
             )
             params.append(
                 {'params': self.adapt_loss.loss_func.local_classifiers.parameters(), 'lr': 1.0 * initial_lr} # type: ignore
-            )'''
+            )
         return params
 
     def predict(self, x):
@@ -135,11 +135,11 @@ class TransferNet(nn.Module):
         return clf
 
     def epoch_based_processing(self, *args, **kwargs):
-        '''if self.transfer_loss == "daan":
+        if self.transfer_loss == "daan":
             self.adapt_loss.loss_func.update_dynamic_factor(*args, **kwargs)
         else:
-            pass'''
-        pass
+            pass
+        
 
 
 

@@ -51,8 +51,8 @@ def get_parser():
     parser.add_argument('--lr_scheduler', type=str2bool, default=True)
 
     # transfer related   迁移损失
-    #parser.add_argument('--transfer_loss_weight', type=float, default=0.5)
-    #parser.add_argument('--transfer_loss', type=str, default='mmd')
+    parser.add_argument('--transfer_loss_weight', type=float, default=0.5)
+    parser.add_argument('--transfer_loss', type=str, default='mmd')
 
     # #  lmmd 参数
     #     # optimizer related
@@ -182,8 +182,8 @@ def load_data(args):
 # 定义网络（域适应损失损失函数、分类损失损失函数）
 def get_model(args):
     model = models.TransferNet(
-        #args.n_class, transfer_loss=args.transfer_loss, max_iter=args.max_iter)
-        args.n_class, max_iter=args.max_iter)
+        args.n_class, transfer_loss=args.transfer_loss, max_iter=args.max_iter)
+        #args.n_class, max_iter=args.max_iter)
     return model
 
 
@@ -224,7 +224,7 @@ def train(source_train_loader, source_test_loader, target_train_loader, target_t
     for e in range(1, args.n_epoch + 1):
         model.train()
         train_loss_clf = utils.AverageMeter()#分类损失
-        #train_loss_transfer = utils.AverageMeter()#迁移损失
+        train_loss_transfer = utils.AverageMeter()#迁移损失
         train_loss_total = utils.AverageMeter()
         train_loss_target_clf = utils.AverageMeter()
         model.epoch_based_processing(n_batch)
@@ -238,10 +238,10 @@ def train(source_train_loader, source_test_loader, target_train_loader, target_t
             data_source, label_source = data_source.to(
                 args.device), label_source.to(args.device)
             data_target = data_target.to(args.device)
-            #clf_loss, transfer_loss = model(data_source, data_target, label_source)
-            clf_loss= model(data_source, data_target, label_source)
-            #loss = clf_loss + args.transfer_loss_weight * transfer_loss
-            loss = clf_loss
+            clf_loss, transfer_loss = model(data_source, data_target, label_source)
+            #clf_loss= model(data_source, data_target, label_source)
+            loss = clf_loss + args.transfer_loss_weight * transfer_loss
+            #loss = clf_loss
             loss.sum()
             optimizer.zero_grad()
             loss.backward() # type: ignore
@@ -250,14 +250,14 @@ def train(source_train_loader, source_test_loader, target_train_loader, target_t
                 lr_scheduler.step()
 
             train_loss_clf.update(clf_loss.item())
-           # train_loss_transfer.update(transfer_loss.item())
+            train_loss_transfer.update(transfer_loss.item())
             train_loss_total.update(loss.item())
 
-        '''info = 'Epoch: [{:2d}/{}], cls_loss: {:.4f}, transfer_loss: {:.4f}, total_Loss: {:.4f}, train_loss_target: {:.4f}'.format(
+        info = 'Epoch: [{:2d}/{}], cls_loss: {:.4f}, transfer_loss: {:.4f}, total_Loss: {:.4f}, train_loss_target: {:.4f}'.format(
             e, args.n_epoch, train_loss_clf.avg, train_loss_transfer.avg, train_loss_total.avg, # type: ignore
-            train_loss_target_clf.avg)'''
-        info = 'Epoch: [{:2d}/{}], cls_loss: {:.4f},  total_Loss: {:.4f}, train_loss_target: {:.4f}'.format(
-            e, args.n_epoch, train_loss_clf.avg,  train_loss_total.avg, train_loss_target_clf.avg)
+            train_loss_target_clf.avg)
+        '''info = 'Epoch: [{:2d}/{}], cls_loss: {:.4f},  total_Loss: {:.4f}, train_loss_target: {:.4f}'.format(
+            e, args.n_epoch, train_loss_clf.avg,  train_loss_total.avg, train_loss_target_clf.avg)'''
         stop += 1
 
         # 源域训练集分类准确率
@@ -276,9 +276,9 @@ def train(source_train_loader, source_test_loader, target_train_loader, target_t
         print('测试集预测标签：{}'.format(test_pred))
         print('正确标签：{}'.format(correct))
 
-        '''log.append([train_loss_clf.avg, train_loss_transfer.avg, train_loss_total.avg, # type: ignore
-                    train_acc, train_val_acc, test_loss, test_acc])'''
-        log.append([train_loss_clf.avg, train_loss_total.avg, train_acc, train_val_acc, test_loss, test_acc])
+        log.append([train_loss_clf.avg, train_loss_transfer.avg, train_loss_total.avg, # type: ignore
+                    train_acc, train_val_acc, test_loss, test_acc])
+        '''log.append([train_loss_clf.avg, train_loss_total.avg, train_acc, train_val_acc, test_loss, test_acc])'''
 
         np_log = np.array(log, dtype=float)
         np.savetxt('train_log.csv', np_log, delimiter=',', fmt='%.6f')
