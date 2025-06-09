@@ -326,7 +326,7 @@ def test(model, target_test_loader, args):
 def main():
     parser = get_parser()
     args = parser.parse_args()
-    setattr(args, "device", torch.device('cuda' if torch.cuda.is_available() else 'cpu'))
+    setattr(args, "device", torch.device('mps' if torch.backends.mps.is_available() else 'cpu'))
     print(args)
     set_random_seed(args.seed)
 
