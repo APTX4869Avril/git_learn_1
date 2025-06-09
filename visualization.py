@@ -107,10 +107,11 @@ def plot_embedding(X, y, d, title=None):
     for i in range(X.shape[0]):
         # plot colored number
         plt.text(X[i, 0], X[i, 1], str(y[i]),
-                 color=plt.cm.bwr(d[i] / 1.),  # 源域是蓝色，目标域是红色
+                 color=plt.get_cmap('bwr')(d[i] / 1.),  # 源域是蓝色，目标域是红色
                  fontdict={'weight': 'bold', 'size': 9})
 
-    plt.xticks([]), plt.yticks([])
+    plt.xticks([])
+    plt.yticks([])
 
     # If title is not given, we assign training_mode to the title.
     if title is not None:
@@ -124,9 +125,14 @@ def plot_embedding(X, y, d, title=None):
 
     imgName = title
 
+    # Ensure imgName is a string and not None
+    if imgName is None:
+        imgName = "image"
+    imgName = str(imgName)
+
     # Check extension in case.
     if not (imgName.endswith('.jpg') or imgName.endswith('.png') or imgName.endswith('.jpeg')):
-        imgName = os.path.join(folder,imgName+'.jpg')
+        imgName = os.path.join(folder, imgName + '.jpg')
 
     print('Saving '+imgName + ' ...')
     plt.savefig(imgName)

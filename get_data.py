@@ -3,6 +3,7 @@ import os
 import numpy as np
 from scipy.io import loadmat
 from scipy.signal import hilbert
+#from torch import T
 
 classes = 4
 # source
@@ -24,12 +25,12 @@ classes = 4
 #                     "Signal_200N_1500RPM_外圈1.5.mat", "Signal_200N_1500RPM_外圈双点1.5-60度.mat"]
 
 data_name_source = [
-                    "4000rpm-1rpm_train.mat", "4000rpm-5rpm_train.mat",
-                    "4000rpm-10rpm_train.mat", "4000rpm-20rpm_train.mat"]
+                    "5000rpm_0rpm_train.mat", "5000rpm_5rpm_train.mat",
+                    "5000rpm_10rpm_train.mat", "5000rpm_20rpm_train.mat"]
 
 data_name_target = [
-                    "4000rpm-1rpm.mat", "4000rpm-5rpm.mat",
-                    "4000rpm-10rpm.mat", "4000rpm-20rpm.mat"]
+                    "5000rpm_0rpm_test.mat", "5000rpm_5rpm_test.mat",
+                    "5000rpm_10rpm_test.mat", "5000rpm_20rpm_test.mat"]
 
 fault_label = [0, 1, 2, 3]
 
@@ -65,7 +66,8 @@ def get_target(data_dir,signal_size):
 
 
 def data_load(filename, data_name, label, signal_size, train, resample=True):
-    fl = loadmat(filename)['data']
+    fl = loadmat(filename)['datas']
+    fl = fl.T
     print('信号长度:{}'.format(fl.shape))
     data = []
     lab = []
@@ -78,7 +80,7 @@ def data_load(filename, data_name, label, signal_size, train, resample=True):
     if resample:
         while end <= fl.shape[1]:
             x = fl[0, start:end]
-
+            
             # 频域
             # x = abs(hilbert(x))
             # x = np.fft.fft(x)
@@ -103,5 +105,5 @@ def data_load(filename, data_name, label, signal_size, train, resample=True):
             lab.append(label)
             start += signal_size # /2是为了两个样本之间有一半的重叠区域，以增加样本数量
             end += signal_size
-
+    
     return data, lab

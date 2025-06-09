@@ -27,13 +27,13 @@ def get_parser():
 
     # data loading related  载入参数集
     parser.add_argument('--data_dir', type=str, default='./data/')
-    parser.add_argument('--signal_size', type=str, default=2000)
+    parser.add_argument('--signal_size', type=str, default=4000)
     parser.add_argument('--train_test_ratio', type=float, default=0.8, help="训练集占比")
 
     # training related     训练相关参数
     parser.add_argument('--batch_size', type=int, default=128)
     parser.add_argument('--target_clf_batch_size', type=int, default=64)
-    parser.add_argument('--n_epoch', type=int, default=200)
+    parser.add_argument('--n_epoch', type=int, default=100)
     parser.add_argument('--early_stop', type=int, default=0, help="Early stopping")
     parser.add_argument('--epoch_based_training', type=str2bool, default=False,
                         help="Epoch-based training / Iteration-based training")
@@ -116,8 +116,8 @@ def load_data(args):
     target_dataset = Signal(target_data)
     print('源域样本个数:{}'.format(len(source_dataset)))
     print('目标域样本个数:{}'.format(len(target_dataset)))
-    print('源域信号长度:{}'.format(source_dataset[5][0].shape))
-    print('目标域信号长度:{}'.format(target_dataset[5][0].shape))
+    print('源域信号长度:{}'.format(source_dataset[3][0].shape))
+    print('目标域信号长度:{}'.format(target_dataset[3][0].shape))
 
     # 划分target训练/测试集（source、target_train、target_test）
     train_test_ratio = args.train_test_ratio

@@ -136,7 +136,7 @@ class TransferNet(nn.Module):
 
     def epoch_based_processing(self, *args, **kwargs):
         if self.transfer_loss == "daan":
-            self.adapt_loss.loss_func.update_dynamic_factor(*args, **kwargs)
+            self.adapt_loss.loss_func.update_dynamic_factor(*args, **kwargs) # type: ignore
         else:
             pass
         
