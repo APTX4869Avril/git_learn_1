@@ -31,9 +31,9 @@ def get_parser():
     parser.add_argument('--train_test_ratio', type=float, default=0.8, help="训练集占比")
 
     # training related     训练相关参数
-    parser.add_argument('--batch_size', type=int, default=128)
+    parser.add_argument('--batch_size', type=int, default=256)
     parser.add_argument('--target_clf_batch_size', type=int, default=64)
-    parser.add_argument('--n_epoch', type=int, default=100)
+    parser.add_argument('--n_epoch', type=int, default=3000)
     parser.add_argument('--early_stop', type=int, default=0, help="Early stopping")
     parser.add_argument('--epoch_based_training', type=str2bool, default=False,
                         help="Epoch-based training / Iteration-based training")
@@ -293,7 +293,7 @@ def train(source_train_loader, source_test_loader, target_train_loader, target_t
             break
         print(info)
 
-        if e % 20 == 0:
+        if e % 100 == 0:
             title = 'Epoch{}'.format(e)
             gpttsne(model, source_train_loader, target_train_loader,
                                                args, title)
