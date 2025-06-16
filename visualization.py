@@ -34,7 +34,7 @@ def visualizePerformance(model, source_test_dataloader,
     for batch in source_test_dataloader:
         images, labels = batch
 
-        if torch.cuda.is_available():
+        if torch.backends.mps.is_available():
             s_images.append(images.cuda())
         else:
             s_images.append(images)
@@ -73,7 +73,7 @@ def visualizePerformance(model, source_test_dataloader,
 
     tsne = TSNE(perplexity=30, n_components=2, init='pca', n_iter=300)
 
-    if torch.cuda.is_available():
+    if torch.backends.mps.is_available():
         dann_tsne = tsne.fit_transform(np.concatenate((embedding1.cpu().detach().numpy(),
                                                        embedding2.cpu().detach().numpy())))
     else:

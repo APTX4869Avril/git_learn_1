@@ -32,7 +32,7 @@ def load_log(csv_name):
     # 分类准确率
     # 创建图形并设置大小
     fig2, ax2 = plt.subplots(figsize=(8, 6), dpi=300)
-    ax2.plot(epoch, loss_np[:, 4], color='blue', linewidth=2.0, label='训练曲线')
+    ax2.plot(epoch, loss_np[:, 3], color='blue', linewidth=2.0, label='训练曲线')
     ax2.plot(epoch, loss_np[:, 6], color='red', linewidth=2.0, label='测试曲线')
 
     ax2.legend(loc='lower right')
