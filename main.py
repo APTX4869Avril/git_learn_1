@@ -33,7 +33,7 @@ def get_parser():
     # training related     训练相关参数
     parser.add_argument('--batch_size', type=int, default=256)
     parser.add_argument('--target_clf_batch_size', type=int, default=64)
-    parser.add_argument('--n_epoch', type=int, default=3000)
+    parser.add_argument('--n_epoch', type=int, default=2000)
     parser.add_argument('--early_stop', type=int, default=0, help="Early stopping")
     parser.add_argument('--epoch_based_training', type=str2bool, default=False,
                         help="Epoch-based training / Iteration-based training")
@@ -41,7 +41,7 @@ def get_parser():
 
     ## mmd 参数
     # optimizer related   优化算法
-    parser.add_argument('--lr', type=float, default=0.002)
+    parser.add_argument('--lr', type=float, default=0.003)
     parser.add_argument('--momentum', type=float, default=0.9)
     parser.add_argument('--weight_decay', type=float, default=5e-4)
 
