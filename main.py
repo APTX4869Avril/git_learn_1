@@ -22,7 +22,7 @@ def get_parser():
     parser = argparse.ArgumentParser()
 
     # general configuration 设置随机种子
-    parser.add_argument("--seed", type=int, default=28096)
+    parser.add_argument("--seed", type=int, default=28097)
     parser.add_argument('--num_workers', type=int, default=2)
 
     # data loading related  载入参数集
