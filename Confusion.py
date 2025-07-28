@@ -65,11 +65,11 @@ def show_confusion(model_file, data_loader, args):
 
         plt.subplots_adjust(bottom=0.8)
         plt.tight_layout()
-        plt.ylabel('实际标签', fontsize=22)
-        plt.xlabel('预测标签', fontsize=22)
+        plt.ylabel('actual', fontsize=22)
+        plt.xlabel('predicted', fontsize=22)
 
     # 绘制混淆矩阵
     plot_confusion_matrix(cm, class_names, normalize=True)
-    plt.savefig("confusion matrix.png", format="png", bbox_inches='tight')
+    plt.savefig("confusion_matrix.png", format="png", bbox_inches='tight')
     plt.show()
 

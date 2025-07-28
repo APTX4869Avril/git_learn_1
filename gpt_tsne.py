@@ -48,12 +48,12 @@ def gpttsne(model, source_test_dataloader,
     # 绘制源域数据点
     for i in range(num_classes):
         plt.scatter(reduced_features[combined_labels == i, 0], reduced_features[combined_labels == i, 1], marker='o',
-                    color=colors(i), label=f"仿真 {class_names[i]}")
+                    color=colors(i), label=f"source {class_names[i]}")
 
     # 绘制目标域数据点
     for i in range(num_classes, num_classes * 2):
         plt.scatter(reduced_features[combined_labels == i, 0], reduced_features[combined_labels == i, 1], marker='x',
-                    color=colors(i - num_classes), label=f"实验 {class_names[i - num_classes]}")
+                    color=colors(i - num_classes), label=f"target {class_names[i - num_classes]}")
     plt.legend()
     plt.xlabel("t-SNE Dimension 1")
     plt.ylabel("t-SNE Dimension 2")

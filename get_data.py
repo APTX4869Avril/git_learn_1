@@ -25,12 +25,12 @@ classes = 4
 #                     "Signal_200N_1500RPM_外圈1.5.mat", "Signal_200N_1500RPM_外圈双点1.5-60度.mat"]
 
 data_name_source = [
-                    "5000rpm_5rpm_train.mat", "5000rpm_10rpm_train.mat",
-                    "5000rpm_15rpm_train.mat", "5000rpm_20rpm_train.mat"]
+                    "5000rpm_5rpm.mat", "5000rpm_10rpm.mat",
+                    "5000rpm_15rpm.mat", "5000rpm_20rpm.mat"]
 
 data_name_target = [
-                    "5000rpm_5rpm_test.mat", "5000rpm_10rpm_test.mat",
-                    "5000rpm_15rpm_test.mat", "5000rpm_20rpm_test.mat"]
+                    "5000rpm_5rpm.mat", "5000rpm_10rpm.mat",
+                    "5000rpm_15rpm.mat", "5000rpm_20rpm.mat"]
 
 fault_label = [0, 1, 2, 3]
 
@@ -53,7 +53,7 @@ def get_source(data_dir,signal_size):
 def get_target(data_dir,signal_size):
     target_data = []
     target_label = []
-    data_root = os.path.join(data_dir, 'source/')
+    data_root = os.path.join(data_dir, 'target/')
 
     for i in range(len(data_name_target)):
         data_path = os.path.join(data_root, data_name_target[i])
